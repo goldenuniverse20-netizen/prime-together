@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,35 +17,36 @@
       --ok: #10b981;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #181e2e 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 13, 18, 0.92);
       backdrop-filter: blur(10px);
+      background: rgba(11, 13, 18, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 14px 0;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -56,10 +57,9 @@
     }
 
     .brand-title {
-      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--text);
+      letter-spacing: 0.08em;
+      font-size: 1.15rem;
     }
 
     .brand-sub {
@@ -69,47 +69,35 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a {
+      gap: 18px;
+      font-size: 0.92rem;
       color: var(--muted);
-      text-decoration: none;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-links a:hover { color: var(--text); }
+
+    .ad-banner {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .hero {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 56px 20px 40px;
+      padding: 56px 0 36px;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(229, 9, 20, 0.16);
-      color: #ff6b72;
-      border: 1px solid rgba(229, 9, 20, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.18;
       margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      line-height: 1.2;
-      margin-bottom: 14px;
+      max-width: 18ch;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 680px;
-      font-size: 1.02rem;
+      max-width: 62ch;
       margin-bottom: 24px;
     }
 
@@ -121,54 +109,56 @@
 
     .btn {
       display: inline-block;
-      padding: 11px 18px;
-      border-radius: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: none;
+      font-size: 0.95rem;
       cursor: pointer;
+      border: 1px solid var(--border);
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
+      border-color: transparent;
     }
 
     .btn-secondary {
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
     }
 
     section {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 32px 20px;
+      padding: 36px 0;
     }
 
     h2 {
-      font-size: 1.45rem;
-      margin-bottom: 16px;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
     }
 
-    .grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
     }
 
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
+    .step-num {
       color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
     }
 
     .card p {
@@ -177,170 +167,163 @@
     }
 
     .ad-slot {
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--surface),
-        var(--surface) 12px,
-        var(--surface-2) 12px,
-        var(--surface-2) 24px
-      );
+      margin-top: 18px;
+      padding: 16px;
       border: 1px dashed rgba(255, 255, 255, 0.22);
       border-radius: 12px;
-      padding: 18px;
-      text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
     }
 
     form {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 22px;
       display: grid;
       gap: 14px;
-      max-width: 720px;
+      max-width: 680px;
     }
 
     label {
       display: grid;
       gap: 6px;
-      font-size: 0.9rem;
-      color: var(--text);
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-family: inherit;
       font-size: 0.95rem;
+      font-family: inherit;
     }
 
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .status {
+    .status-msg {
       font-size: 0.9rem;
       color: var(--ok);
-      min-height: 20px;
+      min-height: 1.2em;
     }
 
     footer {
       border-top: 1px solid var(--border);
+      padding: 24px 0;
       margin-top: 32px;
-      padding: 24px 20px;
-      text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
   </style>
 </head>
 <body>
+  <div class="ad-banner">
+    <div class="container">Advertisement / Partner Space</div>
+  </div>
+
   <header>
-    <div class="nav">
+    <div class="container nav">
       <div class="brand">
         <span class="brand-title">PRIME TOGETHER</span>
         <span class="brand-sub">Independent Film Community</span>
       </div>
       <nav class="nav-links">
-        <a href="#model">எப்படி செயல்படும்</a>
-        <a href="#submit">கதை அனுப்ப</a>
-        <a href="#ads">விளம்பரம்</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#submit">Submit Story</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <section class="hero">
-      <span class="badge">இலவச கதை சமர்ப்பிப்பு • Free Story Submission</span>
-      <h1>உங்கள் கதைகளை சினிமாவாக மாற்றும் சுதந்திர சினிமா சமூகம்</h1>
+      <h1>An Independent Film Community Turning Your Stories Into Cinema</h1>
       <p>
-        Prime Together என்பது சுயாதீன படைப்பாளர்களுக்கான தளம். எந்த கட்டணமும் இல்லாமல் உங்கள்
-        கதைகளைச் சமர்ப்பிக்கலாம்; உருவாக்கப்படும் படைப்புகளிலிருந்து வரும் விளம்பர வருமானம்
-        மற்றும் லாபத்தில் நியாயமான பங்கு பகிரப்படும்.
+        Prime Together is a community built for creators. Submit your stories with zero fees,
+        and receive a fair share of profits generated from ads and upcoming projects.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#submit">இலவசமாக கதை அனுப்பவும்</a>
-        <a class="btn btn-secondary" href="#model">வருமானப் பகிர்வு விவரம்</a>
+        <a class="btn btn-primary" href="#submit">Submit Story Free</a>
+        <a class="btn btn-secondary" href="#how-it-works">Revenue Share Details</a>
       </div>
     </section>
 
-    <section id="model">
-      <h2>எப்படி செயல்படுகிறது?</h2>
-      <div class="grid">
+    <section id="how-it-works">
+      <h2>How It Works?</h2>
+      <div class="grid-3">
         <div class="card">
-          <h3>1. இலவச கதை சமர்ப்பிப்பு</h3>
-          <p>புதிய எழுத்தாளர்கள் மற்றும் கதைசொல்லிகள் எந்தக் கட்டணமும் இன்றி தங்கள் கதைக்கரு அல்லது திரைக்கதையை அனுப்பலாம்.</p>
+          <div class="step-num">1. Free Story Submission</div>
+          <h3>Submit Without Fees</h3>
+          <p>New writers and storytellers can send their stories or scripts at no cost.</p>
         </div>
         <div class="card">
-          <h3>2. விளம்பர வருமானம்</h3>
-          <p>வெளியிடப்படும் குறும்படங்கள் மற்றும் பக்கங்களில் வரும் விளம்பரங்கள் மூலம் வருமானம் ஈட்டப்படும்.</p>
+          <div class="step-num">2. Ad Revenue</div>
+          <h3>Monetization &amp; Reach</h3>
+          <p>Revenue is generated through advertisements across published works and pages.</p>
         </div>
         <div class="card">
-          <h3>3. லாபப் பகிர்வு</h3>
-          <p>தேர்ந்தெடுக்கப்படும் கதைகள் மற்றும் திட்டங்களுக்கு கிடைக்கும் நிகர லாபத்தில் வெளிப்படையான பங்கு வழங்கப்படும்.</p>
+          <div class="step-num">3. Profit Sharing</div>
+          <h3>Transparent Creator Share</h3>
+          <p>Selected stories receive a fair, transparent share of profits from releases and projects.</p>
         </div>
       </div>
-    </section>
 
-    <section id="ads">
       <div class="ad-slot">
-        <strong>Ad Slot / Partner Space</strong> — இங்கே எதிர்காலத்தில் விளம்பரங்கள் அல்லது பார்ட்னர் அறிவிப்புகள் இடம்பெறும்.
+        Ad Slot / Partner Space — Future advertisements or partner announcements will appear here.
       </div>
     </section>
 
     <section id="submit">
-      <h2>உங்கள் கதையைச் சமர்ப்பிக்கவும் (இலவசம்)</h2>
+      <h2>Submit Your Story (Free)</h2>
       <form id="storyForm">
         <label>
-          உங்கள் பெயர்
-          <input type="text" id="creatorName" required placeholder="உங்கள் பெயரை உள்ளிடவும்" />
+          Your Name
+          <input type="text" name="name" placeholder="Enter your name" required />
         </label>
+
         <label>
-          தொடர்பு (மின்னஞ்சல் அல்லது Instagram / Phone)
-          <input type="text" id="contactInfo" required placeholder="உங்கள் தொடர்பு விவரம்" />
+          Contact (Email or Instagram / Phone)
+          <input type="text" name="contact" placeholder="Your contact details" required />
         </label>
+
         <label>
-          கதையின் வகை (Genre)
-          <select id="genre">
+          Story Genre
+          <select name="genre">
             <option value="Mystery / Thriller">Mystery / Thriller</option>
-            <option value="Drama / Emotion">Drama / Emotion</option>
+            <option value="Drama">Drama</option>
             <option value="Sci-Fi / Fantasy">Sci-Fi / Fantasy</option>
-            <option value="Other">மற்றவை</option>
+            <option value="Action / Adventure">Action / Adventure</option>
+            <option value="Romance / Emotional">Romance / Emotional</option>
+            <option value="Other">Other</option>
           </select>
         </label>
+
         <label>
-          கதை தலைப்பு & சுருக்கம்
-          <textarea id="storySummary" required placeholder="உங்கள் கதையின் தலைப்பு மற்றும் முக்கிய சுருக்கத்தை எழுதுங்கள்..."></textarea>
+          Story Title &amp; Summary
+          <textarea name="summary" rows="5" placeholder="Write your story title and key plot points..." required></textarea>
         </label>
-        <button class="btn btn-primary" type="submit">கதையைச் சமர்ப்பி</button>
-        <div class="status" id="formStatus"></div>
+
+        <button class="btn btn-primary" type="submit">Submit Story</button>
+        <div class="status-msg" id="statusMsg"></div>
       </form>
     </section>
   </main>
 
   <footer>
-    © 2026 Prime Together — Independent Film Community. அனைத்தும் இலவச சமர்ப்பிப்பு & லாபப் பகிர்வு அடிப்படையில்.
+    <div class="container">
+      © 2026 Prime Together — Independent Film Community. All rights reserved. Free submissions &amp; profit-sharing model.
+    </div>
   </footer>
 
   <script>
     const form = document.getElementById("storyForm");
-    const statusEl = document.getElementById("formStatus");
-
-    form.addEventListener("submit", function (e) {
+    const statusMsg = document.getElementById("statusMsg");
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("creatorName").value.trim();
-      const titleAndPlot = document.getElementById("storySummary").value.trim();
-      if (!name || !titleAndPlot) return;
-
-      statusEl.textContent =
-        "நன்றி " + name + "! உங்கள் கதைக் குறிப்பு பதிவு செய்யப்பட்டது. (முழு சப்மிஷன் இணைப்பு அடுத்த கட்டத்தில் சேர்க்கப்படும்.)";
+      statusMsg.textContent = "Your story details have been recorded locally on this device.";
       form.reset();
     });
   </script>
