@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Together — Independent Film Community</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --text: #f3f5f8;
+      --muted: #9aa4b8;
+      --accent: #e50914;
+      --accent-2: #f59e0b;
+      --border: rgba(255, 255, 255, 0.09);
+      --ok: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 20px 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(229, 9, 20, 0.16);
+      color: #ff6b72;
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--accent-2);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .ad-slot {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface),
+        var(--surface) 12px,
+        var(--surface-2) 12px,
+        var(--surface-2) 24px
+      );
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      max-width: 720px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .status {
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="brand-title">PRIME TOGETHER</span>
+        <span class="brand-sub">Independent Film Community</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#model">எப்படி செயல்படும்</a>
+        <a href="#submit">கதை அனுப்ப</a>
+        <a href="#ads">விளம்பரம்</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">இலவச கதை சமர்ப்பிப்பு • Free Story Submission</span>
+      <h1>உங்கள் கதைகளை சினிமாவாக மாற்றும் சுதந்திர சினிமா சமூகம்</h1>
+      <p>
+        Prime Together என்பது சுயாதீன படைப்பாளர்களுக்கான தளம். எந்த கட்டணமும் இல்லாமல் உங்கள்
+        கதைகளைச் சமர்ப்பிக்கலாம்; உருவாக்கப்படும் படைப்புகளிலிருந்து வரும் விளம்பர வருமானம்
+        மற்றும் லாபத்தில் நியாயமான பங்கு பகிரப்படும்.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#submit">இலவசமாக கதை அனுப்பவும்</a>
+        <a class="btn btn-secondary" href="#model">வருமானப் பகிர்வு விவரம்</a>
+      </div>
+    </section>
+
+    <section id="model">
+      <h2>எப்படி செயல்படுகிறது?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. இலவச கதை சமர்ப்பிப்பு</h3>
+          <p>புதிய எழுத்தாளர்கள் மற்றும் கதைசொல்லிகள் எந்தக் கட்டணமும் இன்றி தங்கள் கதைக்கரு அல்லது திரைக்கதையை அனுப்பலாம்.</p>
+        </div>
+        <div class="card">
+          <h3>2. விளம்பர வருமானம்</h3>
+          <p>வெளியிடப்படும் குறும்படங்கள் மற்றும் பக்கங்களில் வரும் விளம்பரங்கள் மூலம் வருமானம் ஈட்டப்படும்.</p>
+        </div>
+        <div class="card">
+          <h3>3. லாபப் பகிர்வு</h3>
+          <p>தேர்ந்தெடுக்கப்படும் கதைகள் மற்றும் திட்டங்களுக்கு கிடைக்கும் நிகர லாபத்தில் வெளிப்படையான பங்கு வழங்கப்படும்.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ads">
+      <div class="ad-slot">
+        <strong>Ad Slot / Partner Space</strong> — இங்கே எதிர்காலத்தில் விளம்பரங்கள் அல்லது பார்ட்னர் அறிவிப்புகள் இடம்பெறும்.
+      </div>
+    </section>
+
+    <section id="submit">
+      <h2>உங்கள் கதையைச் சமர்ப்பிக்கவும் (இலவசம்)</h2>
+      <form id="storyForm">
+        <label>
+          உங்கள் பெயர்
+          <input type="text" id="creatorName" required placeholder="உங்கள் பெயரை உள்ளிடவும்" />
+        </label>
+        <label>
+          தொடர்பு (மின்னஞ்சல் அல்லது Instagram / Phone)
+          <input type="text" id="contactInfo" required placeholder="உங்கள் தொடர்பு விவரம்" />
+        </label>
+        <label>
+          கதையின் வகை (Genre)
+          <select id="genre">
+            <option value="Mystery / Thriller">Mystery / Thriller</option>
+            <option value="Drama / Emotion">Drama / Emotion</option>
+            <option value="Sci-Fi / Fantasy">Sci-Fi / Fantasy</option>
+            <option value="Other">மற்றவை</option>
+          </select>
+        </label>
+        <label>
+          கதை தலைப்பு & சுருக்கம்
+          <textarea id="storySummary" required placeholder="உங்கள் கதையின் தலைப்பு மற்றும் முக்கிய சுருக்கத்தை எழுதுங்கள்..."></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">கதையைச் சமர்ப்பி</button>
+        <div class="status" id="formStatus"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Prime Together — Independent Film Community. அனைத்தும் இலவச சமர்ப்பிப்பு & லாபப் பகிர்வு அடிப்படையில்.
+  </footer>
+
+  <script>
+    const form = document.getElementById("storyForm");
+    const statusEl = document.getElementById("formStatus");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("creatorName").value.trim();
+      const titleAndPlot = document.getElementById("storySummary").value.trim();
+      if (!name || !titleAndPlot) return;
+
+      statusEl.textContent =
+        "நன்றி " + name + "! உங்கள் கதைக் குறிப்பு பதிவு செய்யப்பட்டது. (முழு சப்மிஷன் இணைப்பு அடுத்த கட்டத்தில் சேர்க்கப்படும்.)";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
